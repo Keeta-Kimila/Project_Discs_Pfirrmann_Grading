@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\graphicspath{{figures/}{proposal/figures/}}
+% Works whether this file is compiled from proposal/ or from the repo root (Overleaf).
+\IfFileExists{sections/topic.tex}{\def\here{}}{\def\here{proposal/}}
+
+\title{Instance-Level Lumbar Spine Segmentation in MRI under Degenerative Disease:\\
+Where Models Fail, and a Targeted Fix}
+\author{CI7104 Computer Vision --- Project Proposal}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\input{\here sections/topic}
+\input{\here sections/team}
+\input{\here sections/dataset}
+\input{\here sections/litreview}
+
+\bibliographystyle{ieeetr}
+\bibliography{\here refs}
+
+\end{document}

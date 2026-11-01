@@ -1,0 +1,22 @@
+\section{Target Dataset}
+
+We use \textbf{SPIDER}~\cite{spider}, a public multi-center lumbar spine MRI dataset (CC-BY 4.0, Zenodo).
+
+\begin{itemize}
+  \item \textbf{Images:}
+  447 sagittal series (T1, T2 and high-resolution T2 SPACE) from 218 patients with low back pain, collected at four hospitals in the Netherlands.
+  Slices are thick and anisotropic (e.g.\ 3.3\,mm between slices).
+  \item \textbf{Labels:}
+  every visible vertebra, IVD and the spinal canal is segmented as its own instance.
+  Vertebrae are numbered from the bottom up (1, 2, \dots), discs 201, 202, \dots, and the canal is 100.
+  The sacrum is not labelled.
+  \item \textbf{Radiological gradings}
+  per IVD level by an expert musculoskeletal radiologist: Modic changes, endplate changes, spondylolisthesis, herniation, narrowing, bulging and Pfirrmann grade (1--5).
+  In the training set, 35.5\% of graded IVDs are narrowed and 31.6\% are Pfirrmann grade 4--5, so both the healthy and the diseased groups are large enough to compare.
+  \item \textbf{Split:}
+  the official test set (39 studies) is hidden behind the SPIDER challenge.
+  We use the released validation set (39 studies) as our test set and hold out our own validation set from the 179 training studies.
+  The split is by patient, so the T1 and T2 series of one patient stay together.
+\end{itemize}
+
+We verified access by downloading the mask archive and confirming per-instance label values in a sample series.

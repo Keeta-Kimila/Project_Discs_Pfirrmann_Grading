@@ -1,0 +1,17 @@
+\section{Topic}
+
+We segment each vertebra, each intervertebral disc (IVD) and the spinal canal as separate instances in sagittal lumbar MRI.
+Recent models already reach high \emph{average} Dice on this task, so we do not aim to beat them on average.
+Instead we ask two questions:
+
+\begin{enumerate}
+  \item \textbf{Measure.}
+  Do instance-level errors --- two vertebrae merged into one, a vertebra split in two, or a thin disc missed --- concentrate at narrowed or degenerated disc levels?
+  We break results down by the dataset's per-level radiological gradings (disc narrowing, Pfirrmann grade).
+  \item \textbf{Fix.}
+  Does a boundary-aware change reduce this healthy-vs-diseased gap?
+  Candidates are a boundary-weighted loss, a distance-map head with watershed separation, and oversampling of diseased levels.
+  Each change is tested one at a time against a fixed U-Net baseline (paired Wilcoxon test per case), with nnU-Net trained on the same split as an external reference.
+\end{enumerate}
+
+Success means a smaller error gap at diseased levels without hurting healthy levels, not a higher average Dice.

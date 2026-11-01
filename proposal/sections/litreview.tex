@@ -1,0 +1,33 @@
+\section{Rough Literature Review}
+
+\paragraph{Foundations.}
+U-Net~\cite{unet} introduced the encoder--decoder segmentation network with skip connections, together with a pixel weight map that emphasises the thin borders between touching objects.
+This weight map is the basis of our boundary-weighted loss.
+nnU-Net~\cite{nnunet} showed that a plain U-Net with a well-configured pipeline (resampling, patch size, augmentation, schedule) beats most new architectures.
+It is the standard baseline that reviewers expect.
+The Deep Watershed Transform~\cite{dwt} separates touching same-class instances by learning an energy map and cutting it, which motivates our distance-map and watershed variant.
+
+\paragraph{Spine benchmarks.}
+VerSe~\cite{verse} benchmarked vertebra labelling and segmentation on CT and introduced the identification rate, which counts a vertebra as correct only when its predicted centroid lies within 20\,mm of the true one.
+SPIDER~\cite{spider} is the first comparable public benchmark for MRI.
+Its two baselines (an iterative instance segmentation network and nnU-Net) reach Dice of about 0.93 on vertebrae, 0.84--0.86 on IVDs and 0.92 on the spinal canal.
+Discs are the weakest and most variable structure.
+The gradings are released, but performance is not reported by grade.
+Predicted instances are also matched to the reference by overlap, so numbering errors are not penalised.
+
+\paragraph{Recent methods on SPIDER.}
+SPINEPS~\cite{spineps} performs semantic-then-instance segmentation of the whole spine in T2w MRI and improves instance Dice over nnU-Net (vertebrae 0.929 vs.\ 0.907, IVDs 0.896 vs.\ 0.873).
+It reports results by spine region only, not by pathology.
+SpineSegDiff~\cite{spinesegdiff}, a diffusion-based model, shows that disc narrowing, degeneration and spondylolisthesis significantly lower segmentation accuracy on SPIDER.
+However, it merges all vertebrae into one class, so it cannot measure instance errors, and it does not propose a fix aimed at diseased levels.
+
+\paragraph{Related CT work.}
+VerTE-MT~\cite{vertemt} targets confusion between neighbouring vertebrae in CT by jointly predicting segmentation and vertebra centroids.
+It also uses entropy-guided sampling to oversample rare classes, which raised Dice on the rare L6 vertebra from 35\% to 76\%.
+Both ideas transfer to our setting: a centroid or distance-map head, and oversampling of diseased levels.
+It works on CT vertebrae only, without discs or degeneration gradings, and does not compare against nnU-Net.
+
+\paragraph{Gap.}
+Prior work shows that pathology lowers semantic Dice, but no work we found reports which \emph{instance-level} errors occur at narrowed or degenerated discs, or evaluates a fix by how much it closes that gap.
+Identification errors are also hidden by the standard SPIDER evaluation.
+Our project addresses these three points.
