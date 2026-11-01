@@ -25,6 +25,7 @@ Where Models Fail, and a Targeted Fix}
 \input{\here sections/litreview}
 
 \bibliographystyle{ieeetr}
-\bibliography{\here refs}
+% refer.bib lives at the repo root and is shared with report/.
+\IfFileExists{../refer.bib}{\bibliography{../refer}}{\bibliography{refer}}
 
 \end{document}

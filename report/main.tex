@@ -220,7 +220,8 @@ how we do?\\
 % refer section from .bib file
 \renewcommand{\refname}{\fontsize{12pt}{14pt}\selectfont References}
 \bibliographystyle{IEEEtran}
-\bibliography{refer}
+% refer.bib lives at the repo root and is shared with proposal/.
+\IfFileExists{../refer.bib}{\bibliography{../refer}}{\bibliography{refer}}
 \end{document}
 
 
