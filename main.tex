@@ -20,6 +20,12 @@
 %% Copyight (c) 2025 Joseph Wright
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[12pt]{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Font setup - delete if you are using LuaLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \usepackage[T1]{fontenc}
+% \usepackage{rotating}
 \usepackage{caption}
 \DeclareCaptionFont{caption_size}{\fontsize{10}{10}\selectfont}
 \captionsetup{font=caption_size}
@@ -36,19 +42,41 @@
 %% Adjust the margins and allow for line spacing
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{geometry}
+% \usepackage{achemso}
 \geometry{margin = 1in}
 \usepackage{setspace}
 \usepackage{hyperref}
 \usepackage{cite}
-\def\citepunct{, }          
-\def\citedash{--}         
+% --- Force IEEEtran to compress citations into a single bracket ---
+\def\citepunct{, }          % Replaces "], [" with a simple comma
+\def\citedash{--}         % Replaces "]--[" with a clean range dash (e.g., 1--3)
 \hypersetup{
     colorlinks=true,
-    citecolor=black,    
+    citecolor=black,     % In-text citation links ([1], [2])
     linkcolor=black,
-    urlcolor=black      
+    urlcolor=black       % Color for the clickable DOI string
 }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Reference support
+%%
+%% The recommended method for producing the reference section is
+%% to use biblatex. If you wish to use a classical BibTeX
+%% approach, this is easiest to achieve using the achemso package.
+%% In that case, you should remove the biblatex lines.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% You can adjust the printing of DOI, article title, etc. using
+% package options, e.g. "doi = true"; see the biblatex manual for
+% details of adjusting the number of authors printed, e.g.
+% "maxnames = 15" to print no more than 15 authors.
+% \usepackage[style = chem-acs]{biblatex}
+% \addbibresource{acs-template.bib}
+% If you are using classical BibTeX, remove the above lines and 
+% uncomment:
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Graphic inclusion and scheme and chart support
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{caption}
 \usepackage[justification=centering]{caption}
 \usepackage{float}
@@ -56,15 +84,34 @@
 \floatname{scheme}{Scheme}
 \floatname{chart}{Chart}
 \newfloat{graph}{htbp}{loh}
-\usepackage{chemformula} 
-\usepackage[version = 4]{mhchem} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Common support packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{chemformula} % Formulas using \ch{}
+% or
+\usepackage[version = 4]{mhchem} % Formulas using \ce{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Many journals require that sections are unnumbered: this 
+%% is activated here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \setcounter{secnumdepth}{-1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Place any additional macros here.  Please use \newcommand* where
+%% possible, and avoid layout-changing macros (which are not used
+%% when typesetting).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand*\mycommand[1]{\texttt{\emph{#1}}}
 \renewcommand{\abstractname}{\fontsize{10}{0}\selectfont Abstract}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Author and title data:
 %% the authblk package is currently the simplest way to provide this
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
 \usepackage{authblk}
 \title{\fontsize{14}{0}\selectfont  \textbf{TBD
  }}% This is ours title name
