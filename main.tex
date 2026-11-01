@@ -1,0 +1,179 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% This is a "template" model document for submission to the
+%% American Chemical Society (ACS).
+%%
+%% The guidance here contains information about how you may wish to
+%% modify it to match the requirements of various ACS journals. The
+%% ACS do *not* typeset accepted articles using LaTeX, so there is
+%% no specific class required.
+%%
+%% This template deliberately does *not* seek to reproduce
+%% the layout of the typeset journal: this is explicitly not
+%% required by the ACS for LaTeX submissions.
+%%
+%% Please report any issues with the template at
+%% https://github.com/josephwright/acs-template/issues
+%%
+%% Released under the Creative Commons 0 license
+%% https://creativecommons.org/public-domain/cc0/
+%% 
+%% Copyight (c) 2025 Joseph Wright
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+\usepackage{caption}
+\DeclareCaptionFont{caption_size}{\fontsize{10}{10}\selectfont}
+\captionsetup{font=caption_size}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepackage{colortbl}
+\usepackage{mathptmx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Adjust the margins and allow for line spacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{geometry}
+\geometry{margin = 1in}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{cite}
+\def\citepunct{, }          
+\def\citedash{--}         
+\hypersetup{
+    colorlinks=true,
+    citecolor=black,    
+    linkcolor=black,
+    urlcolor=black      
+}
+
+\usepackage{caption}
+\usepackage[justification=centering]{caption}
+\usepackage{float}
+\newfloat{scheme}{htbp}{los}
+\floatname{scheme}{Scheme}
+\floatname{chart}{Chart}
+\newfloat{graph}{htbp}{loh}
+\usepackage{chemformula} 
+\usepackage[version = 4]{mhchem} 
+\setcounter{secnumdepth}{-1}
+\newcommand*\mycommand[1]{\texttt{\emph{#1}}}
+\renewcommand{\abstractname}{\fontsize{10}{0}\selectfont Abstract}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Author and title data:
+%% the authblk package is currently the simplest way to provide this
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{authblk}
+\title{\fontsize{14}{0}\selectfont  \textbf{TBD
+ }}% This is ours title name
+\author{\fontsize{10}{0}\selectfont
+  \textbf{Name Username, }\textbf{Name Username, }\textbf{Name Username, }\textbf{and Tanasai Sucontphunt}
+}% This ours contribution
+\setlength{\affilsep}{-1ex}
+\affil[1]{\fontsize{9}{0}\selectfont \textit{Graduate School of Applied Statistics, National Institute of Development Administration, Bangkok, 10240, Thailand\\
+67xxxxxxxx@stu.nida.ac.th, 67xxxxxxxx@stu.nida.ac.th, 67xxxxxxxx@stu.nida.ac.th, tanasai@as.nida.ac.th}}
+\date{\vspace{-5ex}}
+\begin{document}
+\maketitle
+\begin{abstract}% This is abstract
+\fontsize{10}{12}\selectfont
+200 to 250 words
+\end{abstract}% This is abstract
+\vspace{1ex}
+\textbf{\textit{Keywords}}: keyword1, keyword2, keyword3, keyword4, keyword5, keyword6
+
+\section{\fontsize{12}{0}\selectfont 1. Introduction}
+
+\hspace{0pt}\indent Intro to Problem.\\
+
+how other paper deal to this problem?\\ 
+
+Which one from above that we should address limitations.
+% Then principal contributions of this study are summarized as follows:
+% \begin{itemize}
+%   \item \textbf{first Topic that we do } details
+%   \item \textbf{second Topic that we do} details
+%   \item \textbf{lasted Topic that we do} details
+% \end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Related Work
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\fontsize{12}{0}\selectfont 2. Related Work}
+
+
+\hspace{0pt}\indent intro. 2.1 to 2.x\\
+
+
+\textit{2.1 name}
+
+
+detaill\\
+
+
+\textit{2.2 name}
+
+
+detaill\\
+
+
+\textit{2.3 name}
+
+
+detaill\\
+
+
+\textit{2.x Research Positioning}
+
+
+how we do?\\
+
+% \section{\fontsize{12}{0}\selectfont 3. Methodology}
+
+% \hspace{0pt}\indent intro 3.1 to 3.x \\
+
+% \textit{3.1 name}
+
+% about dataset.\\
+
+% \textit{3.x name}
+
+% details\\
+
+% \section{\fontsize{12}{0}\selectfont 4. Experimentation and Discussion}
+
+% \hspace{0pt}\indent \textit{4.1 name}
+
+% details\\
+% \hspace{0pt}\indent \textit{4.x name}
+
+% details\\
+
+% \section{\fontsize{12}{0}\selectfont 5. Conclusion, Future Work and Limitations}
+% \hspace{0pt}\indent\textit{5.1 Conclusion and Future Work}
+
+% Conclusion
+
+% For future work, details\\
+
+% \textit{5.2 Limitations}
+
+% details
+
+\section*{\fontsize{12}{0}\selectfont Data Availability}
+% Example for writing Which Dataset or Pre-trained Models that we used in this Paper.
+
+% The THAI-SER speech-emotion corpus dataset supporting the findings of this study, specifically the Vistec-AIS Speech Emotion Recognition dataset, is publicly accessible via the GitHub repository of Chaksangchaichot \cite{github_repo_thaiser} at https://github.com/vistec-AI/vistec-ser, accessed on April 2, 2026.\\
+
+% \noindent The pre-trained ESPnet CHiME-4 Conv-TasNet speech-enhancement model used in this study is publicly available via the GitHub repository of Singkul \cite{github_repo_conv} at https://github.com/JoesSattes/CHiME4-SER-Conv-TasNet-Speech-Enhancement, accessed on May 27, 2026.\\
+
+% \noindent The pre-trained WavLM-Large model used in this study is pubilcly available via the huggingface of Microsoft \cite{wavlm_huggingface} at https://huggingface.co/microsoft/wavlm-large, accessed on June 6, 2026.
+
+% refer section from .bib file
+\renewcommand{\refname}{\fontsize{12pt}{14pt}\selectfont References}
+\bibliographystyle{IEEEtran}
+\bibliography{refer}
+\end{document}
+
+
