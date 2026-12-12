@@ -232,11 +232,24 @@ streamlit run app.py
 
 ---
 
-## Dataset & Citation
+## Dataset, Pretrained Models & Citations
 
-This project uses the publicly available **SPIDER (Spine Generic Dataset — Lumbar Spine MRI)** dataset:
-
+### Dataset — SPIDER Lumbar Spine MRI
 > van der Graaf, J. W., van Hooff, M. L., Buckens, C. F. M., Rutten, M., van Susante, J. L. C., Kroeze, R. J., de Kleuver, M., van Ginneken, B., & Lessmann, N. (2024). *Lumbar spine segmentation in MR images: a dataset and a public benchmark*. **Scientific Data**, 11, 264. https://doi.org/10.1038/s41597-024-03090-w
+
+### Pretrained Classification Backbone — DINOv3 (`facebook/dinov3-vits16-pretrain-lvd1689m`)
+> Siméoni, O., Vo, H. V., Seitzer, M., Baldassarre, F., Oquab, M., Jose, C., Khalidov, V., Szafraniec, M., Yi, S., Ramamonjisoa, M., Massa, F., Haziza, D., Wehrstedt, L., Wang, J., Darcet, T., Moutakanni, T., Sentana, L., Roberts, C., Vedaldi, A., Tolan, J., Brandt, J., Couprie, C., Mairal, J., Jégou, H., Labatut, P., & Bojanowski, P. (2025). *DINOv3*. Meta AI Research. https://arxiv.org/abs/2508.10104  
+> Hugging Face checkpoint: https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m
+
+### Pretrained Segmentation Model — RF-DETR (`RFDETRSeg2XLarge`)
+> Robinson, I., Robicheaux, P., Popov, M., Ramanan, D., & Peri, N. (2026). *RF-DETR: Neural Architecture Search for Real-Time Detection Transformers*. **ICLR 2026**. https://arxiv.org/abs/2511.09554  
+> GitHub repository: https://github.com/roboflow/rf-detr
+
+### Segmentation Framework — nnU-Net v2 (Residual Encoder)
+> Isensee, F., Jaeger, P. F., Kohl, S. A. A., Petersen, J., & Maier-Hein, K. H. (2021). *nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation*. **Nature Methods**, 18, 203–211. https://doi.org/10.1038/s41592-020-01008-z
+>
+> Isensee, F., Wald, T., Ulrich, C., Baumgartner, M., Roy, S., Maier-Hein, K., & Jaeger, P. F. (2024). *nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation*. **MICCAI 2024**. https://arxiv.org/abs/2404.09556  
+> GitHub repository: https://github.com/MIC-DKFZ/nnUNet
 
 ---
 
