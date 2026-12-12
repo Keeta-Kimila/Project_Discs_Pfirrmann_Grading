@@ -246,6 +246,6 @@ This project uses the publicly available **SPIDER (Spine Generic Dataset — Lum
 
 | Member | Role / Primary Contributions |
 | :--- | :--- |
-| **[member 1]** | Stage-1 3D nnU-Net v2 (ResEnc), PIR 3D Post-Processing, Stage-2 DINOv3-ViT-Small V5 & Exp C |
-| **[member 2]** | Stage-1 2D U-Net (Baseline B0), 3D Instance Evaluation Metrics (`Baseline/metrics.py`), End-to-End U-Net Pipeline |
-| **[member 3]** | Stage-1 RF-DETR (`RFDETRSeg2XLarge`), End-to-End RF-DETR Training & Unified 3-Way 95% CI Benchmark, Streamlit App (`app.py`) |
+| **6720411003 Boonvichit Warisut** | Stage-1 3D nnU-Net v2 (ResEnc), PIR 3D Post-Processing, Stage-2 DINOv3-ViT-Small V5 & Exp C |
+| **6720411001 Witheetat Amatyakul** | Stage-1 2D U-Net (Baseline B0), 3D Instance Evaluation Metrics (`Baseline/metrics.py`), End-to-End U-Net Pipeline & Unified 3-Way 95% CI Benchmark & Feature importance |
+| **6720412002 Keeta Kimila** | Stage-1 RF-DETR (`RFDETRSeg2XLarge`), End-to-End RF-DETR Training , Streamlit App (`app.py`) |
